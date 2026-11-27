@@ -21,4 +21,4 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, `ma
 ## Updating
 
 - **Résumé:** replace `assets/Mulukanoor-Varun-Resume.pdf` (keep the file name).
-- **Project links:** the "Google Play" buttons open a Play Store search for each app. Replace each `href` with the app's exact store link.
+- **Project links:** each project card links to its Google Play listing, and to the App Store where the app exists. Icons live in `assets/apps/`.
