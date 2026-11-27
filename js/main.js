@@ -73,26 +73,21 @@
   }), { threshold: 0.6 });
   counters.forEach((c) => cio.observe(c));
 
-  // Pointer effects (desktop only)
+  // Project card spotlight (desktop only)
   if (!reduced && window.matchMedia('(pointer: fine)').matches) {
-    const glow = $('.cursor-glow');
-    window.addEventListener('pointermove', (e) => { glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`; }, { passive: true });
     document.querySelectorAll('.project').forEach((el) => el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', `${e.clientX - r.left}px`);
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
     }));
-    const wrap = $('.portrait-wrap');
-    if (wrap) {
-      wrap.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)';
-      wrap.addEventListener('pointermove', (e) => {
-        const r = wrap.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        wrap.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-      });
-      wrap.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
-    }
   }
+
+  // App icons: fall back to the letter tile if an image can't load
+  document.querySelectorAll('.app-icon img').forEach((img) => {
+    const fail = () => img.parentElement.classList.add('no-img');
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail);
+  });
 
   // Copy email
   const toast = $('#toast');
